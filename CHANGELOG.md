@@ -7,6 +7,10 @@ and the project aims to follow [Semantic Versioning](https://semver.org/spec/v2.
 Versioned sections are cut at release (the release pipeline is tag-triggered on `v*`);
 until the first tag, everything lives under **Unreleased**.
 
+## [0.2.28] - 2026-11-27
+Engine pin unchanged at `v1.0.0-beta.54.1` (release-pipeline hotfix, no CLI behaviour changes).
+- **Fixed:** the signed macOS bundle in v0.2.27 refused to start its engine. `codesign` rewrites the bundled `node` and `bodega` after `MANIFEST.json` was written, so the integrity check failed on every start. The manifest is now re-stamped after signing, and the release verifies the bundle against its manifest before packing it on every platform. If you are on v0.2.27 on macOS, update to v0.2.28.
+
 ## [0.2.27] - 2026-11-15
 Bundles engine `v1.0.0-beta.54.1` (engine hotfix, no CLI changes).
 - **Fixed:** in Ask mode the engine asks before starting a sub-agent, and work from a sub-agent that did not run in Act mode is kept for review instead of applied.
