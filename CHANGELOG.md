@@ -7,6 +7,10 @@ and the project aims to follow [Semantic Versioning](https://semver.org/spec/v2.
 Versioned sections are cut at release (the release pipeline is tag-triggered on `v*`);
 until the first tag, everything lives under **Unreleased**.
 
+## [0.2.29] - 2026-11-27
+Engine pin unchanged at `v1.0.0-beta.54.1` (release-pipeline hotfix, no CLI behaviour changes).
+- **Fixed:** The standalone engine could not start on any platform (a bundled workspace package was stripped); v0.2.10 through v0.2.28 (measured) are affected when no desktop app is running. The release now bundles that package as a real copy, and before packing it checks that every module the engine requires resolves and that `bodega doctor` starts the engine and reaches `/health`.
+
 ## [0.2.28] - 2026-11-27
 Engine pin unchanged at `v1.0.0-beta.54.1` (release-pipeline hotfix, no CLI behaviour changes).
 - **Fixed:** the signed macOS bundle in v0.2.27 refused to start its engine. `codesign` rewrites the bundled `node` and `bodega` after `MANIFEST.json` was written, so the integrity check failed on every start. The manifest is now re-stamped after signing, and the release verifies the bundle against its manifest before packing it on every platform. If you are on v0.2.27 on macOS, update to v0.2.28.
